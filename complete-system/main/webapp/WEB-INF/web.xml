@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0" metadata-complete="true">
+
+    <display-name>Smart Hospital Management System</display-name>
+    <!-- Explicit declarations keep the deployment independent of annotation scanning. -->
+    <listener><listener-class>com.shms.util.AppointmentReminderListener</listener-class></listener>
+
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>com.shms.filter.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/patient/*</url-pattern>
+        <url-pattern>/doctor/*</url-pattern>
+        <url-pattern>/admin/*</url-pattern>
+        <url-pattern>/nurse</url-pattern>
+        <url-pattern>/nurse/*</url-pattern>
+        <url-pattern>/report/*</url-pattern>
+        <url-pattern>/appointments/*</url-pattern>
+        <url-pattern>/account/*</url-pattern>
+    </filter-mapping>
+    <filter>
+        <filter-name>CsrfFilter</filter-name>
+        <filter-class>com.shms.filter.CsrfFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>CsrfFilter</filter-name>
+        <url-pattern>/login</url-pattern>
+        <url-pattern>/admin/login</url-pattern>
+        <url-pattern>/doctor/login</url-pattern>
+        <url-pattern>/patient/login</url-pattern>
+        <url-pattern>/nurse/login</url-pattern>
+        <url-pattern>/register</url-pattern>
+        <url-pattern>/register/*</url-pattern>
+        <url-pattern>/password/forgot</url-pattern>
+        <url-pattern>/account/password</url-pattern>
+        <url-pattern>/logout</url-pattern>
+        <url-pattern>/admin/portal</url-pattern>
+        <url-pattern>/doctor/portal</url-pattern>
+        <url-pattern>/patient/portal</url-pattern>
+        <url-pattern>/nurse/portal</url-pattern>
+    </filter-mapping>
+
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.shms.controller.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+        <url-pattern>/admin/login</url-pattern>
+        <url-pattern>/doctor/login</url-pattern>
+        <url-pattern>/patient/login</url-pattern>
+        <url-pattern>/nurse/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>com.shms.controller.RegisterServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>RegisterServlet</servlet-name>
+        <url-pattern>/register</url-pattern>
+        <url-pattern>/register/doctor</url-pattern>
+        <url-pattern>/register/nurse</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>com.shms.controller.LogoutServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>PasswordRecoveryServlet</servlet-name>
+        <servlet-class>com.shms.controller.PasswordRecoveryServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PasswordRecoveryServlet</servlet-name>
+        <url-pattern>/password/forgot</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>PasswordChangeServlet</servlet-name>
+        <servlet-class>com.shms.controller.PasswordChangeServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PasswordChangeServlet</servlet-name>
+        <url-pattern>/account/password</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DashboardServlet</servlet-name>
+        <servlet-class>com.shms.controller.DashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DashboardServlet</servlet-name>
+        <url-pattern>/patient/dashboard</url-pattern>
+        <url-pattern>/doctor/dashboard</url-pattern>
+        <url-pattern>/admin/dashboard</url-pattern>
+        <url-pattern>/nurse/dashboard</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminPortalServlet</servlet-name>
+        <servlet-class>com.shms.controller.AdminPortalServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminPortalServlet</servlet-name>
+        <url-pattern>/admin/portal</url-pattern>
+        <url-pattern>/appointments/export</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DoctorPortalServlet</servlet-name>
+        <servlet-class>com.shms.controller.DoctorPortalServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DoctorPortalServlet</servlet-name>
+        <url-pattern>/doctor/portal</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>PatientPortalServlet</servlet-name>
+        <servlet-class>com.shms.controller.PatientPortalServlet</servlet-class>
+        <multipart-config>
+            <max-file-size>10485760</max-file-size>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PatientPortalServlet</servlet-name>
+        <url-pattern>/patient/portal</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ReportDownloadServlet</servlet-name>
+        <servlet-class>com.shms.controller.ReportDownloadServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ReportDownloadServlet</servlet-name>
+        <url-pattern>/report/download</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>NursingPortalServlet</servlet-name>
+        <servlet-class>com.shms.controller.NursingPortalServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>NursingPortalServlet</servlet-name>
+        <url-pattern>/nurse/portal</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>NursingPortalServlet</servlet-name>
+        <url-pattern>/nurse</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>NursingPortalServlet</servlet-name>
+        <url-pattern>/nurse/</url-pattern>
+    </servlet-mapping>
+
+    <welcome-file-list>
+        <!-- Serve the application's landing page directly at the context root.
+             A servlet route is not a portable welcome-file target across containers. -->
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <!-- This application is commonly run on localhost over HTTP in Eclipse.
+                 Secure cookies are not sent over HTTP, which breaks the session-backed
+                 CSRF check after the login form is submitted. Enable Secure at the
+                 HTTPS deployment layer for production. -->
+            <secure>false</secure>
+        </cookie-config>
+    </session-config>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/error-404.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/error-500.jsp</location>
+    </error-page>
+</web-app>

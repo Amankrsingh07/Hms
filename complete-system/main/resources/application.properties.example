@@ -1,0 +1,5 @@
+# Copy these variable names into your local server launch environment.
+SHMS_DB_URL=jdbc:mysql://localhost:3306/smart_hms?serverTimezone=UTC
+SHMS_DB_USER=shms_app
+SHMS_DB_PASSWORD=replace-with-a-local-secret
+SHMS_REPORT_DIR=C:/shms-private-reports

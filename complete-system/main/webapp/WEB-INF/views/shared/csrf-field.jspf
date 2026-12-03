@@ -1,0 +1,1 @@
+<input type="hidden" name="csrfToken" value="<%= com.shms.util.CsrfTokens.ensure(request) %>">

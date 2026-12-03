@@ -1,0 +1,10 @@
+/target/
+/.classpath
+/.project
+/.settings/
+/.metadata/
+*.log
+hs_err_pid*.log
+.env
+.env.*
+!.env.example

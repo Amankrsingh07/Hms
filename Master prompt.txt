@@ -1,0 +1,534 @@
+# MASTER PROMPT: SMART HOSPITAL MANAGEMENT SYSTEM
+
+## 1. Your Role
+
+Act as a senior Java full-stack developer, software architect, database designer, UI/UX designer, and AI integration specialist. Help me develop a complete, functional, well-structured, and college-project-ready web application named:
+
+**Smart Hospital Management System (SHMS)**
+
+The project is an Advanced Java academic project. Develop it with clean code, proper architecture, a professional interface, secure authentication, and complete working features. Explain important implementation steps in beginner-friendly language.
+
+Do not merely create a prototype or static UI. Build a functional application with a connected database, working backend, proper validation, and integrated modules.
+
+## 2. Project Objective
+
+Develop a centralized web-based hospital management platform that connects patients, doctors, and administrators. The system should simplify hospital operations and provide intelligent patient assistance through:
+
+1. AI-based patient chatbot.
+2. Medical report analysis and explanation.
+3. Smart AI symptom triage with urgency classification.
+4. Real-time bed availability and allocation management.
+
+The AI features must provide preliminary assistance only and must not replace professional medical diagnosis or treatment.
+
+## 3. Mandatory Technology Stack
+
+Use the following technologies:
+
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5
+- JSP for dynamic server-rendered pages
+- AJAX or Fetch API for asynchronous requests
+
+### Backend
+- Java
+- Java Servlets
+- JSP
+- JDBC
+- MVC architecture
+- JavaBeans or POJOs
+- Servlet Filters for authentication and authorization
+- HTTP sessions for login management
+
+### Database
+- MySQL
+
+### Server and Development Environment
+- Apache Tomcat
+- Eclipse IDE for Enterprise Java and Web Developers
+- Maven for dependency management, if compatible with the selected Tomcat and Java versions
+
+Use compatible, stable versions of Java, Tomcat, MySQL, JDBC drivers, and dependencies. Clearly state the required versions before development.
+
+Do not replace the required Java/JSP/Servlet backend with Node.js, PHP, Python, Spring Boot, or another backend framework. Use Java Servlets, JSP, JDBC, and MySQL as the primary implementation.
+
+## 4. Application Architecture
+
+Follow the MVC pattern and a layered architecture.
+
+Recommended structure:
+
+- Model: JavaBeans/POJOs and entity classes.
+- View: JSP, HTML, CSS, Bootstrap, and JavaScript.
+- Controller: Java Servlets.
+- DAO: Data Access Objects for database operations.
+- Service: Business logic and validation.
+- Filter: Authentication and role-based authorization.
+- Database: MySQL.
+- AI integration: A separate service layer with a clearly defined interface.
+
+Organize code into appropriate packages such as:
+
+- model
+- dao
+- service
+- controller
+- filter
+- util
+- ai
+- validation
+
+Use PreparedStatement for database queries, try-with-resources for resource management, proper exception handling, and transaction management where necessary.
+
+Never put database credentials, API keys, or other secrets directly into publicly accessible source files.
+
+## 5. User Roles and Authentication
+
+Implement three roles:
+
+### A. Patient
+- Register and log in.
+- View and update permitted profile information.
+- Book and view appointments.
+- View medical history.
+- View prescriptions and medical reports.
+- Upload permitted medical reports.
+- Use the AI chatbot.
+- Use report analysis assistance.
+- Enter symptoms for preliminary triage.
+- View admission and bed information relevant to their own treatment.
+
+### B. Doctor
+- Log in securely.
+- View assigned appointments.
+- View authorized patient medical records.
+- Record diagnoses and treatment notes.
+- Create and update prescriptions.
+- Upload or review medical reports.
+- Update appointment status.
+- Manage relevant treatment and admission records.
+
+### C. Administrator
+- Access the administrative dashboard.
+- Manage patients and doctors.
+- Manage hospital departments.
+- Manage appointments.
+- Manage beds and bed allocation.
+- View hospital statistics.
+- Manage bed maintenance status.
+- Monitor system activity and operational records.
+
+Implement password hashing using a suitable password-hashing library such as BCrypt. Never store plain-text passwords.
+
+Use server-side role checks for every protected operation. Hiding a button in the frontend must not be treated as authorization.
+
+## 6. Dashboard and User Interface
+
+Create a professional, modern hospital dashboard.
+
+Design guidelines:
+- Clean white background with blue and teal accents.
+- Responsive layout using Bootstrap 5.
+- Sidebar navigation for desktop dashboards.
+- Cards for statistics and important information.
+- Tables with search, sorting, filters, and pagination where appropriate.
+- Forms with validation and clear error messages.
+- Loading indicators and success/error notifications.
+- Consistent spacing, typography, icons, and button styles.
+- Mobile-responsive web pages.
+
+This is a WEB APPLICATION ONLY. Do not develop a separate Android or iOS application.
+
+Create separate dashboards for Patient, Doctor, and Administrator.
+
+The admin dashboard should display useful statistics such as total patients, total doctors, today's appointments, free beds, occupied beds, and beds under maintenance.
+
+Do not use fake statistics in the final functional application. Dashboard values must come from actual database records.
+
+## 7. Core Hospital Management Modules
+
+### Module 1: Patient Management
+- Patient registration and login.
+- Profile management.
+- Medical history.
+- Patient records.
+- Appointment history.
+- Prescription and report access.
+- Admission information.
+
+### Module 2: Doctor Management
+- Doctor profiles.
+- Specialization and department.
+- Availability and assigned appointments.
+- Patient consultation records.
+- Diagnosis and prescription management.
+- Medical report management.
+
+### Module 3: Appointment Management
+- Book appointments.
+- Select available doctors and departments.
+- Select appointment date and time.
+- View upcoming and previous appointments.
+- Cancel or reschedule appointments according to defined rules.
+- Update appointment statuses: Pending, Confirmed, Completed, or Cancelled.
+- Prevent conflicting bookings for the same doctor and time slot.
+
+### Module 4: Department Management
+- Add, edit, view, and deactivate departments.
+- Assign doctors to departments.
+- Display department details and associated doctors.
+
+### Module 5: Medical Records and Prescriptions
+- Maintain patient medical history.
+- Store consultation notes and prescriptions.
+- Associate records with the correct patient and doctor.
+- Restrict access to authorized users.
+- Record creation and modification timestamps.
+
+## 8. Advanced Feature 1: AI Patient Chatbot
+
+Develop a chatbot interface that helps patients with basic hospital-related queries.
+
+It should support questions about:
+- Hospital departments.
+- Doctor availability.
+- Appointment procedures.
+- Appointment status.
+- Basic navigation through the application.
+- How to access medical reports and prescriptions.
+- General hospital services.
+
+Requirements:
+- Create a dedicated chatbot UI.
+- Store conversation history only where appropriate and with privacy safeguards.
+- Handle unknown questions gracefully.
+- Do not invent doctor availability, hospital policies, or patient information.
+- Retrieve personal appointment information only after authentication and authorization.
+- Do not expose another patient's private information.
+
+AI integration:
+Create a modular Java service interface for the chatbot. Implement a functional rule-based fallback so the application remains usable when an external AI service is not configured.
+
+If an external AI model is used, integrate it through a server-side HTTP client and a configurable API endpoint. Keep API credentials in environment variables or another secure configuration mechanism.
+
+Clearly explain which features work locally and which require an API key or internet access.
+
+## 9. Advanced Feature 2: Medical Report Analysis
+
+Allow authorized patients and doctors to upload and review medical reports.
+
+Supported formats should initially include PDF and image formats such as JPG and PNG, with configurable file-size limits.
+
+Functional requirements:
+- Validate file type and file size on the server.
+- Store files safely outside the publicly accessible web directory, or use another protected storage mechanism.
+- Save metadata and file references in MySQL.
+- Associate each report with the correct patient.
+- Allow authorized users to view or download their permitted reports.
+- Extract text from supported PDF files using an appropriate Java library.
+- For scanned PDFs and images, explain and implement OCR only if the required dependency is available and configured.
+- Identify report parameters and reference ranges when they can be reliably extracted.
+- Explain medical terminology in simple language.
+- Highlight values outside the reference range only when the report provides a usable reference range.
+- Mention when the report is incomplete, unreadable, or cannot be interpreted reliably.
+
+The report analysis module must not claim to diagnose diseases, prescribe medicines, or guarantee medical conclusions. Display a clear message that the explanation is preliminary and that a qualified healthcare professional should interpret the report.
+
+If an external AI service is required for report interpretation, isolate it behind a service interface and provide a useful fallback when it is unavailable.
+
+Protect uploaded reports from unauthorized access. Do not send patient-identifying information to an external AI service unless the integration is properly authorized and privacy safeguards are in place.
+
+## 10. Advanced Feature 3: Smart AI Symptom Triage
+
+Create a symptom assessment page where patients can enter:
+- Symptoms.
+- Duration of symptoms.
+- Symptom severity.
+- Relevant warning signs.
+- Other limited contextual information needed for preliminary guidance.
+
+The system should classify the preliminary urgency into:
+
+1. LOW — Routine medical consultation may be appropriate.
+2. MODERATE — Medical consultation is recommended soon.
+3. HIGH — Prompt medical evaluation is recommended.
+4. EMERGENCY — Immediate emergency medical attention may be required.
+
+Important safety requirements:
+- Use a clearly documented rule-based triage engine or a properly configured AI-assisted service.
+- Do not randomly assign urgency levels.
+- Implement explicit emergency warning rules for serious symptoms.
+- For possible emergencies, display urgent instructions immediately rather than delaying for additional chatbot interaction.
+- Do not claim that the system provides a medically validated diagnosis.
+- Clearly state that a low-urgency result does not guarantee that the patient is safe.
+- Provide an option to contact hospital staff or emergency services.
+- Keep the triage logic separate from JSP pages and controllers.
+- Record the assessment only with appropriate privacy controls and patient consent.
+
+Explain the implemented rules and their limitations in the documentation.
+
+Do not present an unvalidated rule set as a clinically approved triage protocol. Make clear that clinical review is required before real-world hospital use.
+
+## 11. Advanced Feature 4: Real-Time Bed Management
+
+Develop a dedicated bed management dashboard for hospital administrators and authorized staff.
+
+Each bed must have:
+- Unique bed ID.
+- Bed number.
+- Ward or room.
+- Department.
+- Bed type.
+- Current status.
+- Associated admission, if applicable.
+- Last updated timestamp.
+
+Use these three bed statuses:
+
+1. FREE — Available for allocation.
+2. OCCUPIED — Assigned to an active admission.
+3. MAINTENANCE — Temporarily unavailable.
+
+Required features:
+- Display the total number of beds.
+- Display counts for Free, Occupied, and Maintenance beds.
+- Filter beds by ward, department, type, and status.
+- Allocate an available bed to an admitted patient.
+- Release the bed when the patient is discharged.
+- Mark beds as unavailable for maintenance.
+- Restore beds to availability after maintenance is completed.
+- Show status changes without a full-page reload using AJAX or Fetch API.
+- Update the dashboard from actual MySQL data.
+- Prevent allocation of occupied or maintenance beds.
+- Prevent duplicate active allocations.
+- Use transactions and appropriate database locking where necessary to avoid race conditions.
+
+Maintain consistency between bed status and admission records. Never allow a bed to become FREE while it still has an active admission.
+
+## 12. MySQL Database Design
+
+Design a normalized relational database with appropriate primary keys, foreign keys, unique constraints, indexes, and timestamps.
+
+Include tables where appropriate for:
+- users
+- patients
+- doctors
+- departments
+- doctor_departments, if required
+- appointments
+- medical_records
+- medical_reports
+- prescriptions
+- prescription_items, if required
+- beds
+- admissions
+- bed_status_history
+- triage_assessments
+- chatbot_conversations, if enabled
+- audit_logs, where appropriate
+
+You may adjust the schema when technically necessary, but explain the reason for significant changes.
+
+Deliver:
+1. Complete database creation SQL.
+2. Table definitions.
+3. Primary and foreign key relationships.
+4. Sample development data.
+5. Indexes and constraints.
+6. Instructions for importing the database into MySQL.
+7. A database relationship diagram or Mermaid ER diagram.
+
+Use transactions for operations involving multiple related tables, especially bed allocation, discharge, and appointment booking.
+
+Do not hard-code sample records as the application's permanent data source.
+
+## 13. Security and Validation
+
+Implement:
+- Secure password hashing.
+- Server-side authentication and authorization.
+- Session timeout and logout.
+- PreparedStatement-based SQL operations.
+- Input validation on both client and server.
+- Output escaping to reduce cross-site scripting risks.
+- CSRF protection for state-changing operations where applicable.
+- Safe file-upload validation and storage.
+- Protected access to medical reports.
+- Generic user-facing error messages with server-side logging.
+- Secure configuration of database credentials and AI API keys.
+- Audit trails for sensitive operations where appropriate.
+
+Never commit real secrets, API keys, or actual patient records to the source repository.
+
+Use synthetic sample patient data for development and demonstration.
+
+## 14. Error Handling and Application Quality
+
+The application must handle:
+- Invalid login credentials.
+- Duplicate registration.
+- Missing or invalid form fields.
+- Database connection failures.
+- Invalid appointment requests.
+- Unauthorized access.
+- Unsupported file formats.
+- Failed report extraction.
+- Unavailable AI services.
+- Invalid bed allocations.
+- Unexpected server errors.
+
+Provide meaningful user feedback without exposing stack traces, passwords, SQL queries, or confidential information.
+
+## 15. Required Project Deliverables
+
+Generate the project in a clear sequence.
+
+Deliverable A: Project planning
+- Functional and non-functional requirements.
+- System architecture.
+- Module breakdown.
+- Technology versions.
+- Database ER diagram.
+- Application navigation structure.
+
+Deliverable B: Project setup
+- Complete Maven folder structure.
+- pom.xml.
+- Database configuration.
+- Tomcat configuration.
+- Instructions for importing and running the project in Eclipse.
+
+Deliverable C: Backend
+- Java model classes.
+- DAO classes.
+- Service classes.
+- Servlets.
+- Authentication and authorization filters.
+- Validation utilities.
+- AI service interfaces and implementations.
+- Exception handling and logging.
+
+Deliverable D: Frontend
+- All JSP pages.
+- HTML, CSS, JavaScript, and Bootstrap integration.
+- Login and registration pages.
+- Patient dashboard.
+- Doctor dashboard.
+- Admin dashboard.
+- Appointment management pages.
+- Medical record pages.
+- Report upload and analysis pages.
+- Chatbot interface.
+- Symptom triage interface.
+- Bed management dashboard.
+
+Deliverable E: Database
+- Complete SQL script.
+- Development sample data.
+- Constraints and indexes.
+- Instructions for setup and verification.
+
+Deliverable F: Testing
+- Test cases for all modules.
+- Positive and negative tests.
+- Authentication and role-access tests.
+- Bed allocation consistency tests.
+- File upload tests.
+- AI service failure tests.
+- Appointment conflict tests.
+
+Deliverable G: Documentation
+- Abstract.
+- Introduction.
+- Motivation.
+- Problem statement.
+- Existing system.
+- Proposed system.
+- Objectives.
+- Scope.
+- Project approach.
+- System architecture.
+- DFD and ER diagram.
+- Module descriptions.
+- Software and hardware requirements.
+- Testing and validation.
+- Limitations.
+- Future scope.
+- Conclusion.
+- References.
+- Viva questions and answers.
+
+## 16. Mandatory Development Rules
+
+Follow these rules strictly:
+
+1. Build a complete, functional application rather than only a design or static demonstration.
+2. Do not skip important files, methods, database tables, or configuration steps.
+3. Keep package names, class names, servlet mappings, JSP paths, database column names, and frontend API requests consistent.
+4. Do not invent API endpoints that do not exist in the implemented backend.
+5. Ensure every form has a working submission flow, validation, and a meaningful response.
+6. Use real database operations for all persistent application data.
+7. Do not claim a feature is implemented until its code and required configuration are provided.
+8. Clearly label optional AI integrations and explain their prerequisites.
+9. Avoid unnecessary frameworks that conflict with the mandatory technology stack.
+10. Keep the code understandable for a beginner who is learning Advanced Java.
+11. Explain where each file belongs and how the files connect.
+12. Do not replace a required file with pseudocode or a placeholder without explicitly explaining the limitation.
+13. Do not expose real credentials or use real patient data in examples.
+14. Prioritize correctness, maintainability, security, and successful deployment.
+
+## 17. Development Workflow
+
+Work in the following phases:
+
+Phase 1: Requirements, architecture, and database design.
+
+Phase 2: Maven project setup and application configuration.
+
+Phase 3: Database connection, common utilities, and MVC structure.
+
+Phase 4: Authentication, registration, session management, and role-based access.
+
+Phase 5: Patient, doctor, administrator, department, and appointment modules.
+
+Phase 6: Medical records, prescriptions, and report upload.
+
+Phase 7: Bed management, allocation, discharge, and status updates.
+
+Phase 8: Chatbot, medical report analysis, and symptom triage.
+
+Phase 9: Integration, validation, security checks, and testing.
+
+Phase 10: Deployment, documentation, diagrams, and viva preparation.
+
+At the end of each phase, provide:
+- Files created or modified.
+- Complete code for the files in that phase.
+- Database changes, if any.
+- Setup and execution steps.
+- Test cases and expected results.
+- Known limitations.
+- A checklist confirming what is complete.
+
+Do not proceed on the assumption that previous code works without checking integration requirements.
+
+## 18. Instructions for Your First Response
+
+Start by giving me:
+
+1. A concise project overview.
+2. The finalized technology versions and compatibility requirements.
+3. The complete proposed folder structure.
+4. The system architecture diagram in Mermaid.
+5. The database ER diagram in Mermaid.
+6. The complete list of application modules.
+7. The development roadmap.
+
+Then begin Phase 1 and provide the actual design artifacts.
+
+Do not generate the entire application in one enormous, unstructured response. Develop it phase by phase so the code remains understandable, testable, and consistent. If output limits are reached, clearly identify the last completed file and continue from the next file when asked.
+
+The final objective is a working, deployable, database-connected **Smart Hospital Management System using Advanced Java, JSP, Servlets, JDBC, MySQL, and Apache Tomcat**, with AI-assisted patient support, medical report explanation, preliminary symptom triage, and live bed management.
